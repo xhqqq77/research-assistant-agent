@@ -1,23 +1,33 @@
 import httpx
 def get_data(url: str) -> dict:
-    response = httpx.get(url,timeout=10)
-    #检查HTTP响应状态码
-    if response.status_code != 200:
-        raise Exception("HTTP request failed")
-    if response.status_code == 200:
+    try:
+        response = httpx.get(url, timeout=10)
+        # 自动检查 HTTP 状态码
+        response.raise_for_status()
+        # 返回 JSON 数据
         return response.json()
+    except httpx.HTTPError as e:
+        raise RuntimeError(f"GET request failed: {e}") from e
 
 def post_data(url: str, data: dict) -> dict:
-    response = httpx.post(url, json=data,timeout=10)
-    #检查HTTP响应状态码
-    if response.status_code == 200:
+    try:
+        response = httpx.post(
+            url,
+            json=data,
+            timeout=10
+        )
+        # 自动检查 HTTP 状态码
+        response.raise_for_status()
+        # 返回 JSON 数据
         return response.json()
-    #处理请求异常
-    if response.status_code != 200:
-        raise Exception("HTTP request failed")
+    except httpx.HTTPError as e:
+        raise RuntimeError(f"POST request failed: {e}") from e
 
 def extract_title(data: dict) -> str:
+    # 检查输入类型
+    if not isinstance(data, dict):
+        raise TypeError("data must be a dictionary")
     if "title" not in data:
-        print("unknown tool")
+        return "Unknown"
     return data["title"]
 

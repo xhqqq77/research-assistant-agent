@@ -51,11 +51,11 @@ data = {
     "userId": 1
 }
 
-# result = post_data(
-#     "https://jsonplaceholder.typicode.com/posts",
-#     data
-# )
-# print("POST 结果：", result)
+result = post_data(
+    "https://jsonplaceholder.typicode.com/posts",
+    data
+)
+print("POST 结果：", result)
 
 data1 = {
     "title": "",
