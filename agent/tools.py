@@ -40,13 +40,20 @@ def search_papers(keyword: str) -> list:
             results.append(paper)
 
     return results
+# 工具4：减法
+def subtract(a: float, b: float) -> float:
+    """
+    计算两个数字的差
+    """
+    return a - b
 
 
 # 工具注册表
 TOOLS = {
     "add": add,
     "count_words": count_words,
-    "search_papers": search_papers
+    "search_papers": search_papers,
+    "substract": subtract
 }
 
 
