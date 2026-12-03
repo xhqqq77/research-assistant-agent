@@ -1,3 +1,9 @@
+# Python 读取 .env 中的 API Key。
+# 初始化 DeepSeek 客户端。
+# 使用 chat.completions.create() 发送请求。
+# DeepSeek 接收消息并生成回答。
+# Python 解析 response.choices[0].message.content。
+# 将真实回答返回给调用者。
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
